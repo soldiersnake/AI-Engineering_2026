@@ -1,0 +1,73 @@
+# ============================================================
+#  .gitignore general · AI Engineering
+#  Protege secretos, entornos y archivos generados en TODAS las clases
+# ============================================================
+
+# ---------- Secretos (lo más importante) ----------
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+secrets.*
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.netrc
+
+# ---------- Entornos virtuales de Python ----------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------- Archivos generados por Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------- Bases de datos y datos locales (RAG, agentes, caché) ----------
+chroma_db/
+.chroma/
+chroma/
+*.sqlite
+*.sqlite3
+*.db
+checkpoints/
+.cache/
+dump.rdb
+
+# ---------- Observabilidad / logs ----------
+*.log
+logs/
+.phoenix/
+phoenix_data/
+mlruns/
+
+# ---------- Node (por si algún ejemplo lo usa) ----------
+node_modules/
+
+# ---------- Editores y sistema operativo ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# ---------- Material de trabajo local ----------
+_version_anterior/
