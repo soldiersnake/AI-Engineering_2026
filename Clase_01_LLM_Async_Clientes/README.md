@@ -10,6 +10,7 @@
 |---|---|---|
 | `Clase_01_Slides_Coderhouse.pptx` / `.pdf` | Deck con plantilla Coderhouse (39 slides) | Sí, después de la clase (trae las soluciones) |
 | `Clase_01_Slides.pdf` | Versión genérica del deck (37 slides) | Opcional |
+| `Guia_API_Keys_Claude_OpenAI.pdf` | Paso a paso con capturas para obtener las API keys de Anthropic y OpenAI, cargar crédito y guardarlas en el `.env` | Sí, antes de la clase |
 | `Clase_01_Guia_Profesor.pdf` | **Tu guía paso a paso:** qué decir, comandos, código para copiar y qué hace cada parte | No |
 | `demo-clase/` | 2 demos cortas de async (la 1 trae un bonus con PokeAPI) | Sí |
 | `ejercicios/alumno/` | Ejercicios para resolver (con errores o TODO) | Sí |
