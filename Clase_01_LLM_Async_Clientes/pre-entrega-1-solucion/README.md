@@ -15,6 +15,7 @@ Un programa que le pregunta "¿Qué es la entropía?" a OpenAI, a Anthropic o a 
 | `cliente_openai.py` | Cliente real de OpenAI (`AsyncOpenAI`) |
 | `cliente_anthropic.py` | Cliente real de Anthropic (`AsyncAnthropic`) |
 | `fabrica.py` | Elige el cliente según `LLM_PROVIDER` y reintenta ante errores temporales |
+| `versiones/fabrica_v1_solo_mock.py` | Versión 1 temporal de `fabrica.py` (solo mock, sin reintentos). La v2 final marca lo nuevo con `# 🆕 v2` |
 | `main.py` | Pregunta en modo normal y en streaming |
 
 ## Cómo correrlo (Windows, PowerShell)
