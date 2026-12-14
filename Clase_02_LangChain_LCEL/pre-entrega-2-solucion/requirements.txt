@@ -1,0 +1,6 @@
+langchain-core==1.9.4
+langchain-openai==1.8.9
+langchain-anthropic==1.9.1
+pydantic==2.14.4
+pydantic-settings==2.16.3
+pytest

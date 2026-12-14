@@ -1,0 +1,22 @@
+# LLMs y cadenas (clases 01-02)
+langchain-core==1.9.4
+langchain-openai==1.8.9
+langchain-anthropic==1.9.1
+pydantic-settings==2.16.3
+# RAG (clases 03-04)
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+# Agentes y memoria (clases 05-06)
+langgraph==1.3.3
+langgraph-checkpoint-sqlite==3.2.0
+# API y estado (módulo 7)
+fastapi==0.168.0
+uvicorn==0.56.0
+redis==8.2.0
+# Observabilidad (módulo 7)
+arize-phoenix-otel==0.17.3
+openinference-instrumentation-langchain==0.1.93
+# Pruebas
+httpx==0.29.0
+pytest
+fakeredis==2.41.0
