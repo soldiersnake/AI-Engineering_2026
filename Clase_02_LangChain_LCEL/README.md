@@ -14,6 +14,7 @@ LangChain en 3 piezas (**prompt | modelo | parser**), salidas validadas con Pyda
 | `ejercicios/alumno/` | #FindTheBug sin pistas | Sí, durante la clase |
 | `ejercicios/profesor/` | El mismo ejercicio con 🐛 BUG / ✅ ARREGLO | **No** |
 | `ejercicios/solucion/` | Solución comentada | Sí, después del ejercicio |
+| `Guia_OpenCode_Gratis.pdf` | Guía rápida con capturas: crear la cuenta, instalar OpenCode, conectarlo y elegir un modelo gratis | Sí |
 | `kit-opencode/` | Todo lo de OpenCode para copiar y pegar en la pre-entrega 2: `AGENTS.md`, `SPEC.md`, `PLAN.md` (sin marcar) y `.opencode/skills/` | Sí |
 | `pre-entrega-2-solucion/` | La pre-entrega resuelta, con `SPEC.md`, `PLAN.md`, `AGENTS.md` y las skills de OpenCode | La spec, el plan, `AGENTS.md` y las skills sí; el código, después de la entrega |
 
