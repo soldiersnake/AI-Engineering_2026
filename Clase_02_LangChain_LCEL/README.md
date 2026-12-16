@@ -14,6 +14,7 @@ LangChain en 3 piezas (**prompt | modelo | parser**), salidas validadas con Pyda
 | `ejercicios/alumno/` | #FindTheBug sin pistas | Sí, durante la clase |
 | `ejercicios/profesor/` | El mismo ejercicio con 🐛 BUG / ✅ ARREGLO | **No** |
 | `ejercicios/solucion/` | Solución comentada | Sí, después del ejercicio |
+| `kit-opencode/` | Todo lo de OpenCode para copiar y pegar en la pre-entrega 2: `AGENTS.md`, `SPEC.md`, `PLAN.md` (sin marcar) y `.opencode/skills/` | Sí |
 | `pre-entrega-2-solucion/` | La pre-entrega resuelta, con `SPEC.md`, `PLAN.md`, `AGENTS.md` y las skills de OpenCode | La spec, el plan, `AGENTS.md` y las skills sí; el código, después de la entrega |
 
 ## Cómo correr las demos y el ejercicio
@@ -60,4 +61,4 @@ Las skills se usan escribiendo `@nombre` en OpenCode, en este orden:
 | `@implementar paso N` | Hace **un** paso del plan, con código simple y comentado, lo verifica, lo marca `[x]` y para. |
 | `@testear` | Escribe un test por cada caso de prueba de la spec y los corre. |
 
-Para usarlas en otro proyecto: copiá la carpeta `.opencode/` y el `AGENTS.md`.
+Para usarlas en la pre-entrega 2: copiá **todo el contenido de `kit-opencode/`** dentro del proyecto (ojo: `.opencode/` es una carpeta oculta en Windows). Para otro proyecto alcanza con `.opencode/` y `AGENTS.md`.
