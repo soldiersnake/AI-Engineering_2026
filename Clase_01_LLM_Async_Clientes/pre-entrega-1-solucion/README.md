@@ -8,7 +8,7 @@ Un programa que le pregunta "¿Qué es la entropía?" a OpenAI, a Anthropic o a 
 
 | Archivo | Qué hace |
 |---|---|
-| `schemas.py` | Modelos de datos con Pydantic: mensaje, parámetros (valida temperature entre 0 y 2), respuesta |
+| `schemas.py` | Modelos de datos con Pydantic: mensaje, parámetros (temperature es opcional y se valida entre 0 y 2), respuesta |
 | `config.py` | Lee el `.env`; las API keys se guardan como `SecretStr` |
 | `base.py` | El contrato: todo cliente tiene `generate()` y `stream()` |
 | `cliente_mock.py` | Cliente falso, para practicar sin gastar |
