@@ -14,6 +14,8 @@ LangChain en 3 piezas (**prompt | modelo | parser**), salidas validadas con Pyda
 | `ejercicios/alumno/` | #FindTheBug sin pistas | Sí, durante la clase |
 | `ejercicios/profesor/` | El mismo ejercicio con 🐛 BUG / ✅ ARREGLO | **No** |
 | `ejercicios/solucion/` | Solución comentada | Sí, después del ejercicio |
+| `Guia_OpenCode_Gratis.pdf` | Guía rápida con capturas: crear la cuenta, instalar OpenCode, conectarlo y elegir un modelo gratis | Sí |
+| `kit-opencode/` | Todo lo de OpenCode para copiar y pegar en la pre-entrega 2: `AGENTS.md`, `SPEC.md`, `PLAN.md` (sin marcar) y `.opencode/skills/` | Sí |
 | `pre-entrega-2-solucion/` | La pre-entrega resuelta, con `SPEC.md`, `PLAN.md`, `AGENTS.md` y las skills de OpenCode | La spec, el plan, `AGENTS.md` y las skills sí; el código, después de la entrega |
 
 ## Cómo correr las demos y el ejercicio
@@ -55,9 +57,12 @@ Las skills se usan escribiendo `@nombre` en OpenCode, en este orden:
 
 | Skill | Qué hace |
 |---|---|
-| `@spec` | Escribe `SPEC.md` a partir de una idea. No programa. |
-| `@plan` | Lee la spec y escribe `PLAN.md`: pasos chicos, cada uno con su verificación. No programa. |
-| `@implementar paso N` | Hace **un** paso del plan, con código simple y comentado, lo verifica, lo marca `[x]` y para. |
+| `@spec` | Escribe `SPEC.md` (qué hace el programa) a partir de una idea. No programa. |
+| `@plan` | Lee la spec y escribe `PLAN.md`: pasos chicos, cada uno con su verificación. Conviene conversarlo antes en **modo Plan** (Tab en OpenCode) y escribirlo en **modo Build**. No programa. |
+| `@spec-paso N` | Escribe `specs/spec-NN.md`: la spec de **un** paso, con criterios de aceptación y `Estado: PENDIENTE`. No programa. |
+| *(vos)* | Revisás la spec y, si está bien, cambiás a `Estado: APROBADO`. |
+| `@spec-implement N` | Si la spec está `APROBADO`, implementa **solo** ese paso, con código simple y comentado, verifica los criterios, la deja en `IMPLEMENTADO` y **sugiere el commit** con su descripción. Si no está aprobada, no hace nada. |
+| *(vos)* | Hacés el commit con el mensaje sugerido y seguís con `@spec-paso` del paso siguiente. |
 | `@testear` | Escribe un test por cada caso de prueba de la spec y los corre. |
 
-Para usarlas en otro proyecto: copiá la carpeta `.opencode/` y el `AGENTS.md`.
+Para usarlas en la pre-entrega 2: copiá **todo el contenido de `kit-opencode/`** dentro del proyecto (ojo: `.opencode/` es una carpeta oculta en Windows). Para otro proyecto alcanza con `.opencode/` y `AGENTS.md`.
