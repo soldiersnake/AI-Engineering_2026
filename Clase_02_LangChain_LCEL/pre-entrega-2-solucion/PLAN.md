@@ -41,6 +41,36 @@ pre-entrega-2/
 └── README.md           ✏️ cómo correrlo + ejemplo de salida JSON
 ```
 
+## Nombres que hay que usar (no cambiarlos)
+
+Así todos los alumnos tienen el mismo código, y los tests encuentran lo que buscan.
+
+| Archivo | Nombre | Qué es | Qué recibe → qué devuelve |
+|---|---|---|---|
+| `schemas.py` | `AnalisisTecnico` | El formulario (clase Pydantic) | Campos: `tecnologias`, `nivel_de_criticidad`, `resumen_tecnico` |
+| `chain.py` | `prompt` | La plantilla del mensaje | `{"texto": "..."}` → mensajes para el modelo |
+| `chain.py` | `crear_extractor()` | Elige el modelo según `LLM_PROVIDER` | nada → modelo que responde un `AnalisisTecnico` |
+| `chain.py` | `extractor_falso(mensajes)` | El modelo falso (para `mock` y los tests) | mensajes → siempre el mismo `AnalisisTecnico` |
+| `chain.py` | `crear_cadena(extractor=None)` | Arma `prompt \| extractor.with_retry(...)` | un extractor opcional (los tests pasan uno falso) → la cadena |
+| `chain.py` | `async process_text(texto, cadena=None)` | La función principal | un texto → `AnalisisTecnico` o `None` si falla |
+| `main.py` | `async main()` | El ejemplo que se corre | analiza un log e imprime el JSON |
+| `tests/test_chain.py` | `test_devuelve_un_analisis_valido` | Caso de prueba 1 de la spec | — |
+| `tests/test_chain.py` | `test_reintenta_si_el_formulario_viene_mal` | Caso de prueba 2 de la spec | — |
+| `tests/test_chain.py` | `test_si_siempre_falla_devuelve_none` | Caso de prueba 3 de la spec | — |
+
+> `crear_cadena` y `process_text` aceptan un parámetro opcional para que los tests les pasen un modelo falso. Es como inyectar un mock en Jest.
+
+## Qué pide la consigna y dónde se cumple
+
+| La consigna pide | Dónde está | Paso |
+|---|---|---|
+| Esquema Pydantic con validación | `schemas.py` → `AnalisisTecnico` | 2 |
+| Cadena LCEL con `with_structured_output` | `chain.py` → `crear_extractor()` + `crear_cadena()` | 4 y 5 |
+| Reintentos si falla la validación (`with_retry`) | `chain.py` → `crear_cadena()` | 5 |
+| Función async `process_text()` con logs de éxito y error | `chain.py` → `process_text()` | 5 |
+| Script de prueba | `main.py` (y los tests) | 6 y 7 |
+| README con un ejemplo de salida JSON | `README.md` | 8 |
+
 ## Pasos
 
 Marcá `[x]` cuando un paso esté listo.
@@ -61,12 +91,13 @@ Marcá `[x]` cuando un paso esté listo.
   - Verificar: `python -c "from chain import prompt; print(prompt.invoke({'texto': 'Redis no responde'}).to_string())"` → muestra los 2 mensajes.
 
 - [ ] **Paso 4 · El modelo (`chain.py`)**
-  - `crear_extractor()`: según `LLM_PROVIDER` devuelve OpenAI o Anthropic con `with_structured_output(AnalisisTecnico)`, o un extractor falso para `mock`.
+  - `crear_extractor()`: según `LLM_PROVIDER` devuelve OpenAI o Anthropic con `with_structured_output(AnalisisTecnico)`, o `RunnableLambda(extractor_falso)` para `mock`.
+  - `extractor_falso(mensajes)`: devuelve siempre el mismo `AnalisisTecnico` (sin key, sin gastar).
   - Verificar: `python -c "from chain import crear_extractor; print(crear_extractor().invoke('hola'))"` → muestra un `AnalisisTecnico`.
 
 - [ ] **Paso 5 · La cadena y los reintentos (`chain.py`)**
-  - `crear_cadena()`: `prompt | extractor.with_retry(...)` (hasta 3 intentos si el formulario viene mal).
-  - `process_text(texto)`: async, usa `ainvoke`, escribe logs y devuelve `None` si todo falla.
+  - `crear_cadena(extractor=None)`: `prompt | extractor.with_retry(...)` (hasta 3 intentos si el formulario viene mal). Si no le pasan extractor, usa `crear_extractor()`.
+  - `process_text(texto, cadena=None)`: async, usa `ainvoke`, escribe un log de éxito o de error y devuelve `None` si todo falla (no rompe el programa).
   - Verificar: `python -c "import asyncio; from chain import process_text; print(asyncio.run(process_text('Redis no responde')))"` → muestra un `AnalisisTecnico`.
 
 - [ ] **Paso 6 · El ejemplo (`main.py`)**
@@ -74,7 +105,8 @@ Marcá `[x]` cuando un paso esté listo.
   - Verificar: `python main.py` → muestra el JSON con los 3 campos.
 
 - [ ] **Paso 7 · Los tests (`tests/` y `pytest.ini`, nuevos)**
-  - Un test por cada caso de prueba de `SPEC.md`, con modelos falsos.
+  - Un test por cada caso de prueba de `SPEC.md`, con los nombres de la tabla de arriba y modelos falsos (le pasan el modelo falso a `crear_cadena`).
+  - `tests/__init__.py` vacío y `pytest.ini` con `pythonpath = .`.
   - Verificar: `python -m pytest -v` → `3 passed`.
 
 - [ ] **Paso 8 · El README**
