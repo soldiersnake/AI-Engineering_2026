@@ -57,9 +57,9 @@ Desde la clase 02, cada pre-entrega se puede construir con un agente de IA (Open
 | `SPEC.md` | ¿Qué construimos? | Los planos de la casa |
 | `PLAN.md` | ¿En qué orden? Pasos chicos, cada uno con su verificación | El cronograma de la obra |
 | `AGENTS.md` | ¿Cómo se escribe el código? (simple y comentado, para alumnos) | El reglamento de la obra |
-| `.opencode/skills/` | `@spec`, `@plan`, `@implementar paso N`, `@testear` | Las instrucciones de cada oficio |
+| `.opencode/skills/` | `@spec`, `@plan`, `@spec-paso N`, `@spec-implement N`, `@testear` | Las instrucciones de cada oficio |
 
-El agente hace **un paso del plan por vez**, lo verifica y para. Así, si algo falla, se sabe en qué paso fue. Para usarlo en otro proyecto, alcanza con copiar `AGENTS.md` y la carpeta `.opencode/`.
+El agente hace **un paso del plan por vez**: escribe su spec (`specs/spec-NN.md`), espera a que el profesor la apruebe, la implementa, la verifica, sugiere el commit y para. Así, si algo falla, se sabe en qué paso fue. Para usarlo en otro proyecto, alcanza con copiar `AGENTS.md` y la carpeta `.opencode/`.
 
 ## Entrega final resuelta
 

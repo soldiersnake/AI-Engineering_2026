@@ -7,8 +7,19 @@ Por eso, lo más importante es que el código sea **simple, corto y fácil de le
 
 1. Antes de programar, leé `SPEC.md` (qué hay que hacer) y `PLAN.md` (en qué orden).
    **Respetá la carpeta y los nombres de archivos, funciones y parámetros que figuran en `PLAN.md`**: no inventes otros ni agregues archivos que no estén ahí.
-2. Hacé **un paso del plan por vez**. Al terminar, corré su verificación y pará: no sigas sin que te lo pidan.
-3. Si algo de la spec no está claro, **preguntá** en vez de inventar.
+2. El flujo es siempre el mismo, **un paso por vez**:
+
+   | Paso | Quién | Qué pasa |
+   |---|---|---|
+   | `@plan` | Agente | Escribe `PLAN.md` (conviene conversarlo antes en modo Plan) |
+   | `@spec-paso N` | Agente | Escribe `specs/spec-NN.md` con sus criterios de aceptación. `Estado: PENDIENTE` |
+   | Revisar | **Profesor** | Si está bien, cambia a `Estado: APROBADO` |
+   | `@spec-implement N` | Agente | Implementa **solo** esa spec, verifica los criterios, la deja en `IMPLEMENTADO` y sugiere el commit |
+   | Commit | **Profesor** | Hace el commit con el mensaje sugerido y sigue con el próximo paso |
+
+3. **Nunca implementes una spec que no esté `APROBADO`.**
+4. **Nunca hagas `git commit` ni `git push`.** Al terminar un paso, sugerí el comando y un mensaje con su descripción.
+5. Si algo de la spec no está claro, **preguntá** en vez de inventar.
 
 ## Cómo escribir el código
 

@@ -59,4 +59,5 @@ No gastan tokens: usan modelos falsos. Verifican que el resultado sea válido, q
 | `SPEC.md` | La spec: **qué** hace el programa |
 | `PLAN.md` | El plan: **en qué orden** se construye, paso a paso y con verificación |
 | `AGENTS.md` | Las reglas para el agente de IA: **cómo** escribir el código (simple y comentado) |
-| `.opencode/skills/` | Las skills `@spec`, `@plan`, `@implementar` y `@testear` para OpenCode |
+| `specs/` | Una spec por paso del plan (`spec-01` … `spec-08`), con criterios de aceptación y el commit sugerido |
+| `.opencode/skills/` | Las skills `@spec`, `@plan`, `@spec-paso`, `@spec-implement` y `@testear` para OpenCode |
