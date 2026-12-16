@@ -13,7 +13,7 @@ LangChain ya trae los clientes, la fábrica y los reintentos que escribimos a ma
 |---|---|---|
 | `config.py` | ♻️ Se queda **igual** | Sigue leyendo el `.env` (`LLM_PROVIDER` y las keys) |
 | `.env` y `.env.example` | ♻️ Se quedan **igual** | Mismas variables |
-| `.venv/` | 🗑️ Se borra y se crea uno nuevo | Un entorno virtual no funciona si se lo copia a otra carpeta |
+| `.venv/` | 🗑️ Si vino copiado, se borra y se crea uno nuevo | Un entorno virtual no funciona si se lo copia a otra carpeta. Si ya se creó en esta carpeta, se deja |
 | `.gitignore` | ✏️ Se le agrega una línea | `.pytest_cache/` |
 | `requirements.txt` | ✏️ Se le agregan librerías | `langchain-openai`, `langchain-anthropic`, `pytest` |
 | `schemas.py` | ✏️ Se **reemplaza** el contenido | Ahora tiene el formulario `AnalisisTecnico` |
@@ -77,7 +77,7 @@ Marcá `[x]` cuando un paso esté listo.
 
 - [ ] **Paso 1 · Preparar la carpeta (a partir de la pre-entrega 1)**
   - Borrar `base.py`, los 3 `cliente_*.py`, `fabrica.py` y `versiones/`.
-  - Borrar el `.venv` copiado y crear uno nuevo (`python -m venv .venv`): un entorno virtual no funciona si se lo cambia de carpeta.
+  - Si el `.venv` vino copiado de otra carpeta, borrarlo y crear uno nuevo (`python -m venv .venv`): un entorno virtual no funciona si se lo cambia de carpeta. Si ya existe uno creado en esta carpeta (está activo), **dejarlo**.
   - Agregar a `requirements.txt`: `langchain-openai`, `langchain-anthropic` y `pytest`, e instalarlos con `pip install -r requirements.txt`.
   - Agregar `.pytest_cache/` al `.gitignore`.
   - Verificar: `python -c "from config import settings; print(settings.llm_provider)"` → muestra `mock` (o el proveedor de tu `.env`).
